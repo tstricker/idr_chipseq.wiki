@@ -13,12 +13,19 @@ n.b. Currently, GREAT analysis only works with hg19. If aligned to hg38, other e
 The following steps use a sample file to correctly link inputs to ChIPs and to link replicates for pooling. test.sample.file.txt gives an example of the layout, but the format might need to change per experiment, which could necessitate some code changes in the following perl scripts. 
 
 2) call peaks on individual replicates --> spp.wrapper.pl
+
 3) call peaks on pooled replicates --> pooled.replicates.spp.wrapper.pl
+
 3) call peaks on pseudoreplicates of individual replicates --> pseudorep.spp.wrapper.pl
+
 4) create pseudoreplicates of pooled data and call peaks --> pooled.pseudo.spp.wrapper.pl
+
 5) idr analysis on original replicates --> idr.org.rep.spp.pl
+
 7) idr analysis on self-pseudoreplicates --> idr.selfPseudo.rep.spp.pl
+
 8) idr analysis on pooled-pseudoreplicates --> pooled.pseudo.spp.wrapper.pl
+
 9) getting thresholds to truncate peak lists --> From the idr googledoc
 
 If you started with ~150 to 300K relaxed pre-IDR peaks for large genomes (human/mouse), then threshold of 0.01 or 0.02 generally works well. If you started with < 100K pre-IDR peaks for large genomes (human/mouse), then threshold of 0.05 is more appropriate. This is because the IDR sees a smaller noise component and the IDR scores get weaker. This is typically for use with peak callers that are unable to be adjusted to call large number of peaks (eg. PeakSeq or QuEST)
